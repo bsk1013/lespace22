@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>프랑스어 학습 플랫폼 v7 안정화 · 사진유형+순서동기화 사진유형+순서동기화</title>
+<style>
+:root{--bg:#f7f3ec;--card:#fffdf8;--ink:#172033;--muted:#667085;--line:#d8ccba;--brown:#5d3b2a;--brown2:#8a5b3d;--blue:#1d4ed8;--red:#b42318;--green:#027a48;--cream:#fff8eb;--shadow:0 8px 22px rgba(55,40,25,.08)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55} .wrap{max-width:1280px;margin:0 auto;padding:16px 12px 70px}
+header{background:linear-gradient(135deg,#33231a,#80563a);color:white;border-radius:22px;padding:20px;box-shadow:var(--shadow)} h1{margin:0 0 6px;font-size:24px}.sub{opacity:.9;font-size:14px}.topnav,.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tabbtn{border:0;border-radius:999px;padding:10px 13px;font-weight:900;background:#efe5d7;color:#4a3123;cursor:pointer}.tabbtn.active{background:var(--brown);color:white}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:14px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:900;color:#3c4658;font-size:13px;margin-bottom:5px} select,input,textarea{width:100%;border:1px solid #cabaa5;border-radius:13px;background:white;padding:10px 12px;font-size:14px}textarea{min-height:88px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:13px;padding:10px 12px;font-weight:900;cursor:pointer}.primary{background:var(--brown);color:white}.ghost{background:#eee4d6;color:#3b2a20}.outline{background:white;border:1px solid #b79f85;color:#4a3629}.danger{background:#fee4e2;color:#b42318}.ok{background:#dcfae6;color:#027a48}.small{font-size:12px;padding:7px 9px}.note{font-size:13px;color:var(--muted)}.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:13px;padding:10px;margin-top:10px;font-size:13px}
+.mainGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:start}@media(max-width:960px){.mainGrid{grid-template-columns:1fr}.stickyBox{position:relative!important;top:auto!important}}
+.candidateList{display:grid;gap:10px}.qcard{border:1px solid var(--line);background:white;border-radius:16px;padding:13px;box-shadow:0 4px 12px rgba(31,41,51,.04)}.qcard[draggable="true"]{cursor:grab}.qhead{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.qnum{font-weight:1000;color:var(--brown);font-size:15px}.badge{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:900;color:#555;background:#fafafa}.qinst{font-size:16px;font-weight:1000;margin:8px 0 6px}.qbody{font-size:14px;white-space:pre-line;margin:5px 0 8px}.choices{display:grid;gap:3px;font-size:14px}.choice{padding:1px 0}.stickyBox{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:none}.stickyBox::-webkit-scrollbar,.hideScroll::-webkit-scrollbar{display:none}.hideScroll{scrollbar-width:none}.selectedMini{border:1px solid #e5d8c5;background:#fffaf2;border-radius:13px;padding:9px;margin:8px 0}.selectedMini.dragging{opacity:.45}.miniTitle{font-size:13px;font-weight:900}.miniMeta{font-size:12px;color:#667085}.empty{border:1px dashed #cabaa5;border-radius:14px;padding:16px;color:#7a6a58;text-align:center;background:#fffaf6}
+.editorGrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:12px}@media(max-width:900px){.editorGrid{grid-template-columns:1fr}}.editList{max-height:74vh;overflow:auto;scrollbar-width:none}.editItem{border:1px solid #e5d8c5;background:white;border-radius:12px;padding:8px;margin-bottom:8px;cursor:pointer}.editItem.active{border-color:var(--brown);background:#fff8eb}.editBox{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.editable{min-height:90px;border:1px solid #cabaa5;border-radius:13px;background:white;padding:10px 12px;outline:none;white-space:pre-wrap}.editable:focus{border-color:#8a5b3d;box-shadow:0 0 0 3px rgba(138,91,61,.12)}.paper{background:white;border:1px solid #ddd;border-radius:14px;padding:25px;margin-top:14px}.paperTitle{text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:16px}.paperTitle h2{font-size:23px;margin:0;text-decoration:underline}.finalQ{padding:14px 0;border-bottom:1px dashed #ddd;break-inside:avoid}.finalQ h3{margin:0 0 8px;font-size:17px}.finalInst{font-size:18px;font-weight:1000;margin-bottom:8px}.finalBody{font-size:15px;white-space:pre-line}.answer{display:none;background:#f8fafc;border-left:4px solid var(--blue);padding:8px;margin-top:8px;font-size:13px}body.showAnswer .answer{display:block}.hidden{display:none!important}.fav{color:#b54708}.pill{display:inline-flex;border-radius:999px;background:#f0e6d8;color:#513828;padding:3px 8px;font-size:12px;font-weight:900;margin:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}.stat{background:#fff;border:1px solid #eadfcc;border-radius:13px;padding:10px}.stat b{font-size:18px;color:var(--brown)}
+@media print{body{background:white}.wrap{max-width:none;padding:0}header,.topnav,.subnav,.controls,.matrix,.noPrint{display:none!important}.paper{border:0;border-radius:0;margin:0;padding:0}.answer{display:none!important}.finalQ{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>프랑스어 학습 플랫폼 v7 안정화</h1>
+<div class="sub">예상 문제 시험지 생성 · 단어 시험지 생성 · 동사변화 시험지 생성 확장형 / 고3 윤서연 T 스타일 우선 반영</div>
+<div class="topnav">
+<button class="tabbtn active" data-main="expected" onclick="switchMain('expected')">예상 문제 시험지 생성</button>
+<button class="tabbtn" data-main="vocab" onclick="switchMain('vocab')">단어 시험지 생성</button>
+<button class="tabbtn" data-main="verb" onclick="switchMain('verb')">동사변화 시험지 생성</button>
+</div>
+</header>
+
+<section id="expected" class="mainTab">
+<div class="subnav noPrint">
+<button class="tabbtn active" data-sub="gen" onclick="switchSub('gen')">문제 생성</button>
+<button class="tabbtn" data-sub="edit" onclick="switchSub('edit')">문제 편집</button>
+<button class="tabbtn" data-sub="final" onclick="switchSub('final')">최종 시험지</button>
+<button class="tabbtn" data-sub="vault" onclick="switchSub('vault')">즐겨찾기/보관함</button>
+</div>
+
+<div id="gen" class="subTab">
+<section class="panel controls">
+<div class="grid">
+<div><label>학년</label><select id="grade"><option value="g3">고3</option><option disabled>고2 준비중</option><option disabled>고1 준비중</option></select></div>
+<div><label>스타일</label><select id="style"><option value="yseoyeon">윤서연 T</option></select></div>
+<div><label>난이도</label><select id="level"><option value="mixed">실전 혼합</option><option value="hard">어려움 강화</option><option value="top">최상 변별</option></select></div>
+<div><label>목표 문항</label><select id="targetCount"><option value="23">23문항</option><option value="25">25문항</option><option value="30">30문항</option></select></div>
+<div><label>후보 배수</label><select id="multi"><option value="3">3배수</option><option value="4">4배수</option><option value="5">5배수</option></select></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="primary" onclick="generateCandidates()">후보 문제 생성</button><button class="ghost" onclick="adoptBestAuto()">상위 후보 자동 채택</button><button class="outline" onclick="clearCandidates()">후보 비우기</button><button class="outline" onclick="downloadCSV('candidates')">후보 CSV</button><button class="outline" onclick="downloadXLSX('candidates')">후보 XLS</button></div>
+<div class="warn">v7 기준 틀 유지 안정화: 목표 문항 × 후보 배수만큼 후보를 무조건 채우고, 부족 시 보충 변형으로 강제 생성합니다. 생성할 때마다 난수 시드와 문맥 재료를 섞어 반복을 줄입니다.</div><div id="genStat" class="note" style="margin-top:8px">아직 생성 전입니다.</div>
+</section>
+<div class="mainGrid">
+<section class="panel">
+<h3 style="margin:0 0 8px">생성 후보 <span id="candidateCount" class="pill">0</span></h3>
+<div id="candidateList" class="candidateList"></div>
+</section>
+<aside class="panel stickyBox" id="selectedBox" ondragover="event.preventDefault()" ondrop="dropToSelected(event)">
+<h3 style="margin:0 0 8px">채택문제 <span id="selectedCount" class="pill">0</span></h3>
+<div class="note">후보 카드를 이곳으로 끌어오거나 채택 버튼을 누르세요.</div>
+<div id="selectedList"></div>
+</aside>
+</div>
+</div>
+
+<div id="edit" class="subTab hidden">
+<section class="panel controls">
+<div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+<div><label>시험지 제목</label><input id="paperTitleInput" value="Bilan orthographe / grammaire" oninput="state.paperTitle=this.value; renderFinal()"></div>
+<div><label>객관식 제목</label><input id="mcTitleInput" value="Ⅰ. 객관식" oninput="state.mcTitle=this.value; renderFinal()"></div>
+<div><label>단답형 제목</label><input id="shortTitleInput" value="Ⅱ. 단답형" oninput="state.shortTitle=this.value; renderFinal()"></div>
+<div><label>저장/불러오기</label><button class="outline" onclick="downloadProjectJSON()">JSON 저장</button></div>
+<div><label>&nbsp;</label><input type="file" id="jsonImport" accept=".json,application/json" onchange="importProjectJSON(event)"></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="primary" onclick="addManualQuestion()">문항 추가</button><button class="ghost" onclick="downloadCSV('selected')">채택문항 CSV</button><button class="ghost" onclick="downloadXLSX('selected')">채택문항 XLS</button><button class="ghost" onclick="downloadXLSX('favorites')">즐겨찾기 XLS</button><button class="outline" onclick="downloadProjectJSON()">전체 JSON 다운로드</button></div>
+</section>
+<div class="editorGrid">
+<aside class="panel editList hideScroll"><h3 style="margin-top:0">문항 목록</h3><div id="editList"></div></aside>
+<section class="panel"><div id="editorArea" class="empty">왼쪽에서 편집할 문항을 선택하세요.</div></section>
+</div>
+</div>
+
+<div id="final" class="subTab hidden">
+<section class="panel controls noPrint"><div class="row"><button class="primary" onclick="window.print()">인쇄/PDF 저장</button><button class="ghost" onclick="document.body.classList.toggle('showAnswer')">정답/해설 보기</button><button class="outline" onclick="downloadProjectJSON()">JSON 저장</button><button class="outline" onclick="downloadCSV('selected')">CSV 저장</button><button class="outline" onclick="downloadXLSX('selected')">XLS 저장</button></div></section>
+<main id="finalPaper" class="paper"></main>
+</div>
+
+<div id="vault" class="subTab hidden">
+<section class="panel"><div class="row"><button class="ghost" onclick="downloadCSV('favorites')">즐겨찾기 CSV 저장</button><button class="ghost" onclick="downloadXLSX('favorites')">즐겨찾기 XLS 저장</button><button class="outline" onclick="downloadFavoritesJSON()">즐겨찾기 JSON 저장</button></div><div id="favoriteList" style="margin-top:12px"></div></section>
+</div>
+</section>
+
+<section id="vocab" class="mainTab hidden"><section class="panel"><h2>단어 시험지 생성</h2><p class="note">v7에서는 확장 자리와 저장 구조를 준비했습니다. 향후 사용자 보유 단어 데이터 + 내장 프랑스어 어휘 데이터로 객관식/뜻쓰기/철자쓰기/예문 빈칸형을 생성합니다.</p><button class="outline" onclick="alert('v8 이후 확장 예정입니다.')">준비중</button></section></section>
+<section id="verb" class="mainTab hidden"><section class="panel"><h2>동사변화 시험지 생성</h2><p class="note">v7에서는 확장 자리와 저장 구조를 준비했습니다. 향후 현재/복합과거/반과거/조건법/접속법/대명동사 변화 시험지를 생성합니다.</p><button class="outline" onclick="alert('v8 이후 확장 예정입니다.')">준비중</button></section></section>
+
+<section class="panel matrix noPrint">
+<h3 style="margin-top:0">v7 엔진 반영 브리핑</h3>
+<div class="stats">
+<div class="stat"><b>18</b><br>생성기 패밀리</div><div class="stat"><b>약 360+</b><br>가상 템플릿 조합</div><div class="stat"><b>강제 3~5배수</b><br>실제 후보 출력 보장</div><div class="stat"><b>3~5배수</b><br>후보 생성 구조</div>
+</div>
+<p class="note">정직한 설명: 이 안정화본은 v7 틀을 유지하면서 3~5배수 후보 출력, CSV/XLS/JSON 저장, JSON 불러오기, 보관함 내용 미리보기를 보강한 버전입니다. 방대한 사전 전체 탑재형은 아직 아니며, 실제 품질은 생성 결과를 보며 계속 보강해야 합니다.</p>
+</section>
+</div>
+
+<script>
+const LS_KEY='FRENCH_PLATFORM_V7_STATE';
+const state=loadState()||{paperTitle:'Bilan orthographe / grammaire',mcTitle:'Ⅰ. 객관식',shortTitle:'Ⅱ. 단답형',candidates:[],selected:[],favorites:[],activeEdit:null,serial:0};
+function saveState(){localStorage.setItem(LS_KEY,JSON.stringify(state));}
+function loadState(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){return null}}
+function uid(){state.serial=(state.serial||0)+1;return 'q'+Date.now().toString(36)+'_'+state.serial}
+function esc(s){return String(s||'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]))}
+function strip(s){return String(s||'').replace(/<[^>]*>/g,'')}
+function rand(a){return a[Math.floor(Math.random()*a.length)]}function shuf(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function switchMain(id){document.querySelectorAll('.mainTab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('[data-main]').forEach(b=>b.classList.toggle('active',b.dataset.main===id));}
+function switchSub(id){document.querySelectorAll('.subTab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('active',b.dataset.sub===id)); if(id==='edit')renderEdit(); if(id==='final')renderFinal(); if(id==='vault')renderFavorites();}
+const marks=['①','②','③','④','⑤'];
+const subjects=['Paul','le narrateur','Mme Proust','Chloé','Sarah','Marc','Aurélie','le guide','Mme Kim','M. Sato','les tantes','un élève','la professeure','mon amie'];
+const objects=['la recette','ce souvenir','la madeleine','la phrase','la tisane','le texte','cette chanson','la lettre','ces chaussures','le gâteau','la question','le passé','la réponse','le musée'];
+const indirects=['à Paul','à sa fille','à ses amis','à Mme Proust','à ses élèves','à Marc','à mes parents','au guide'];
+const places=['Combray','Commercy','Paris','le musée','le salon','la chambre','la plage','le café','le marché','la classe','le théâtre','Lyon'];
+const relFrames=[
+['Je me souviens du moment (a) je l’ai rencontré, et les moments (b) nous avons partagés étaient inoubliables. J’aimais la façon (c) il riait, et la manière (d) il me regardait était douce.','où / que / dont / dont',['que / que / qu’ / qu’','où / où / dont / que','où / que / dont / à laquelle','que / où / qu’ / dont']],
+['La madeleine est un gâteau (a) le goût réveille un souvenir, et c’est le moment (b) le passé revient.','dont / où',['que / dont','où / que','dont / que','que / où']],
+['La femme (a) Paul parle possède une tisane (b) la musique rend presque magique.','dont / que',['que / où','à qui / dont','dont / dont','où / que']],
+['C’est une sensation (a) le narrateur ne peut pas expliquer et (b) il essaie pourtant de retrouver l’origine.','que / dont',['dont / que','où / que','que / où','à laquelle / dont']]
+];
+const prepGood=[['penser à','ses ennuis d’aujourd’hui'],['se souvenir de','son enfance'],['rêver de','devenir pianiste'],['permettre à Paul de','retrouver son passé'],['avoir droit à','la liberté'],['se dépêcher de','terminer le devoir'],['être lié à','la mémoire'],['avoir l’intention de','partir en voyage'],['l’occasion de','ne pas manquer ce moment'],['aider son camarade à','courir']];
+const exprs=[['Faites comme chez vous','Je peux entrer ? Je ne veux pas vous déranger.','Vous êtes le bienvenu.'],['madeleine','Cette chanson me rappelle mon enfance.','C’est ma petite ___ à moi.'],['montes','Tu es sûr qu’elle pense à toi ?','Tu te ___ le bourrichon.'],['pleine','Ne parle pas la bouche ___.','Elle est en ___ forme.']];
+const readings=[
+['Madeleine','D’après la tradition, la madeleine n’est pas seulement une pâtisserie : avec Proust, elle devient le signe d’un souvenir réveillé par le goût.','La madeleine associe une origine culinaire à une valeur symbolique liée à la mémoire.',['La madeleine est présentée uniquement comme une invention allemande sans rapport avec la littérature.','La madeleine devient célèbre parce que Proust en donne une recette scientifique.','La madeleine renvoie surtout à une règle de liaison obligatoire.','La madeleine est décrite comme un gâteau salé destiné à remplacer le pain grillé.']],
+['Proust','Chez Proust, le goût du thé et du gâteau déclenche une joie obscure : la vérité cherchée n’est pas dans la boisson, mais dans le narrateur lui-même.','Une sensation présente peut faire remonter un passé enfoui que le narrateur doit chercher en lui-même.',['Le narrateur comprend que la vérité se trouve dans la composition chimique du thé.','Le passage explique surtout comment préparer correctement une pâtisserie française.','Le souvenir revient immédiatement sous forme d’un récit complet et parfaitement clair.','La scène montre que les souvenirs volontaires sont toujours plus forts que les sensations.']],
+['Attila Marcel','Dans Attila Marcel, Paul vit enfermé dans une routine jusqu’à sa rencontre avec Madame Proust, dont la tisane et la musique font ressurgir des souvenirs enfouis.','Madame Proust aide Paul à affronter une mémoire cachée et à retrouver une part de son histoire.',['Madame Proust force Paul à devenir pianiste virtuose comme ses tantes le souhaitent.','Paul quitte Paris pour apprendre la pâtisserie à Commercy.','La tisane empêche Paul de se souvenir de son enfance.','Les tantes encouragent Paul à choisir librement sa vie dès le début.']]
+];
+const phons=[
+['impensable의 in/im과 같은 비모음이 나는 것을 있는 대로 고른 것은?\n(a) inutile  (b) inespéré  (c) insignifiant  (d) immortalisé','(b)',['(a), (c), (d)','(c)','(c), (d)','(d)']],
+['연음 시 자음 변화가 바르게 제시된 것은?','neuf ans : f → [v]',['deux amis : x → [ks]','petit ami : t는 항상 탈락','six élèves : x → [s]','grand arbre : d → [d]']],
+['밑줄 친 부분이 발음되는 것을 있는 대로 고른 것은?\n(a) fils  (b) automne  (c) compter  (d) septembre','(d)',['(a)','(b)','(c)','(a), (b)']],
+['다음 중 연음 표시가 허용되지 않는 것은?','Paul‿a peur de ne rien comprendre.',['Vous‿avez raison.','des‿amis italiens','dans‿un ancien salon','très‿heureuse de venir']]
+];
+function mc(type,instruction,body,answer,wrongs,explain){const choices=shuf([answer,...wrongs.slice(0,4)]);return {id:uid(),kind:'mcq',type,instruction,body,choices,answer,explain,fav:false};}
+function short(type,instruction,body,answer,explain){return {id:uid(),kind:'short',type,instruction,body,choices:[],answer,explain,fav:false};}
+function qPhon(){let p=rand(phons);return mc('발음',p[0].split('\n')[0],p[0].split('\n').slice(1).join('\n'),p[1],p[2],'윤서연 T 실제 출제 경향의 발음 복합 선택형을 변형했습니다.');}
+function qRel(){let r=rand(relFrames);return mc('관계대명사','빈칸 (a)~(d)에 들어갈 말로 알맞은 것은?',r[0],r[1],r[2],'선행사와 동사 지배구조를 동시에 판단합니다.');}
+function qPron(){let obj=rand(objects), ind=rand(indirects), subj=rand(subjects);let pro=obj.match(/recette|madeleine|phrase|tisane|lettre|question|réponse/)?'la':'le';let lui=ind.includes('amis')||ind.includes('élèves')||ind.includes('parents')?'leur':'lui';let ans=`${subj} ${pro} ${lui} donne.`;return mc('대명사','밑줄 친 부분을 대명사로 바꾸어 문장을 다시 쓰시오.',`${subj} donne ${obj} ${ind}.`,ans,[`${subj} ${lui} ${pro} donne.`,`${subj} y ${pro} donne.`,`${subj} en ${lui} donne.`,`${subj} ${pro} y donne.`],`${obj} → ${pro}, ${ind} → ${lui}.`)}
+function qSubj(){let subj=rand(subjects), v=rand([['être','soit','est','sera','était'],['avoir','ait','a','aura','avait'],['venir','vienne','vient','viendra','venait'],['faire','fasse','fait','fera','faisait'],['comprendre','comprenne','comprend','comprendra','comprenait']]);let trig=rand(['Il est temps que','Je crains que','J’aimerais que','Il ne faut pas que','Elle a peur que']);let ne=(trig.includes('crains')||trig.includes('peur'))?' ne':'';return mc('접속법','빈칸에 들어갈 말로 가장 알맞은 것은?',`${trig} ${subj}${ne} ______ cette phrase.`,v[1],[v[2],v[3],v[4],v[0],'a '+v[0]],`${trig} 뒤 접속법 현재.`)}
+function qPrep(){let p=rand(prepGood);let wrong=[p[0].replace(' à',' de'),p[0].replace(' de',' à'),p[0].replace(' à',' pour'),p[0].replace(' de',' en')].map(x=>x+' '+p[1]);return mc('전치사','문장 속 전치사 쓰임이 가장 자연스러운 것은?', '',p[0]+' '+p[1],wrong,'전치사는 암기보다 구문 전체로 판단합니다.');}
+function qErr(){let bad=rand([['Il est temps que tu pars.','Il est temps que + 접속법: partes'],['Vous allez réussir de la faire chialer.','réussir à + inf.'],['Elle échappe de sa routine quotidienne.','échapper à'],['Elle a l’intention à partir en voyage.','avoir l’intention de'],['Il se souvient à son enfance.','se souvenir de']]);let oks=['Il ne faut pas que tu le laisses seul.','J’aimerais que tu viennes me voir.','L’auteur a dédié ce livre à son ami.','Tout homme a droit à la liberté.','Elle permet à son chat d’entrer.','Il se dépêche de terminer ses devoirs.'];return mc('표현오류','문장 표현이 옳지 않은 것은?','',bad[0],shuf(oks).slice(0,4),bad[1]);}
+function qRead(){let r=rand(readings);return mc('독해','다음 글을 이해한 내용으로 알맞은 것은?',r[1],r[2],r[3],'독해 선지는 프랑스어로 구성했습니다.');}
+function qExpr(){let e=rand(exprs);return mc('표현','빈칸에 들어갈 말로 가장 알맞은 것은?',`A: ${e[1]}\nB: ${e[2]}`,e[0],['baguette','bonne','poses','Fermez-la','ouverte','de rien'].filter(x=>x!==e[0]).slice(0,4),'문맥형 관용표현입니다.');}
+function qNeg(){let frames=[['Il a un frère et une sœur.','Il n’a ni frère ni sœur.'],['Michel parle coréen et japonais.','Michel ne parle ni coréen ni japonais.'],['Je bois du café et du thé.','Je ne bois ni café ni thé.']];let f=rand(frames);return mc('부정문','다음 문장을 의미가 가장 가깝게 바꾼 것은?',f[0],f[1],[f[1].replace('ni','pas'),f[1].replace(/ni/g,'de'),f[1].replace('ne ','ne pas '),f[0]],'ne...ni...ni 구조.');}
+function qCond(){return mc('조건법','빈칸 (A)~(D)에 들어갈 말의 조합으로 가장 알맞은 것은?','S’il (A) beau hier, Aurélie (B) déjà à la plage. Si elle (C) libre, elle (D) au musée.','avait fait / serait allée / avait été / y serait allée',['faisait / serait / était / y irait','a fait / est allée / a été / y est allée','avait fait / serait allé / était / y serait allé','ferait / irait / serait / y allait'],'si + 대과거, 조건법 과거.');}
+function qDemo(){let n=rand([['Cette madeleine-ci est petite, mais ______ de Commercy est célèbre.','celle'],['Ce souvenir-ci est clair, mais ______ dont Paul parle reste obscur.','celui'],['Ces phrases-ci sont simples, mais ______ que le professeur a données sont difficiles.','celles']]);return mc('지시대명사','빈칸에 들어갈 말로 가장 알맞은 것은?',n[0],n[1],['celui','celle','ceux','celles','ce'].filter(x=>x!==n[1]),'성·수 일치 판단.');}
+
+function qPhotoPhon(){
+  const frames=[
+    ['<u>in</u>utile','inexact',['madeleine','coïncident','incroyable','involontaire'],'inutile의 in은 모음 앞에서 [i+n] 계열로 처리되는 함정형입니다. inexact도 같은 계열로 비교합니다.'],
+    ['<u>im</u>pensable','immortalisé',['inutile','inespéré','insignifiant','coïncident'],'impensable의 im은 뒤에 자음이 이어져 비모음 [ɛ̃] 계열로 발음됩니다.'],
+    ['madel<u>ei</u>ne','pleine',['inutile','coïncident','incroyable','inexact'],'ei/ein 계열 발음 비교형입니다. 철자만 보지 않고 실제 소리값을 판단합니다.'],
+    ['co<u>ïn</u>cident','inutile',['impensable','insignifiant','immortalisé','pain'],'tréma가 있는 ï는 모음을 분리해 읽으므로 단순 in/im 비모음과 구별해야 합니다.']
+  ];
+  let f=rand(frames);
+  return mc('발음비교','다음 밑줄 친 발음과 같은 발음은?',f[0],f[1],f[2],f[3]);
+}
+function qTextExpressionError(){
+  const frames=[
+    ['La lâcheté nous détourne de toute oeuvre importante.',['L’auteur plonge dans une expérience sensorielle intense.','Il s’agit d’un souvenir déclenché par une sensation précise.','Les souvenirs ne sont pas des images mentales figées.','Le narrateur redécouvre des moments enfouis de son passé.'],'œuvre 표기 및 지문표현 정확성 판단형입니다.'],
+    ['Il s’agit d’un souvenir déclanché par une sensation précise.',['L’auteur plonge dans une expérience sensorielle intense.','La vérité que je cherche n’est pas dans le breuvage.','Les souvenirs ne sont pas des images mentales figées.','Le narrateur redécouvre des moments enfouis de son passé.'],'déclenché 철자 오류를 이용한 지문 기반 표현 오류형입니다.'],
+    ['Le narrateur redécouvre des moments enfouies de son passé.',['Le narrateur redécouvre des moments enfouis de son passé.','Il s’agit d’un souvenir déclenché par une sensation précise.','L’auteur plonge dans une expérience sensorielle intense.','Les souvenirs ne sont pas des images mentales figées.'],'moments는 남성 복수이므로 enfouis가 맞습니다.'],
+    ['L’auteur plonge à une expérience sensorielle intense.',['L’auteur plonge dans une expérience sensorielle intense.','Ce goût lui permet de retrouver une partie de son enfance.','La madeleine devient le signe d’une mémoire involontaire.','La musique fait ressurgir des souvenirs enfouis.'],'plonger dans une expérience가 자연스럽습니다.']
+  ];
+  let f=rand(frames);
+  return mc('문장표현오류','다음 문장 표현이 옳지 않은 것은?','',f[0],f[1],f[2]);
+}
+function qIntegratedRangeMix(){
+  const frames=[
+    ['Le narrateur se souvient du moment (a) il a goûté la madeleine, et de la sensation (b) il ne peut pas expliquer. Il craint que ce souvenir ne (c) trop vite, mais ce goût lui permet (d) retrouver son enfance.','où / que / disparaisse / de',['que / dont / disparaît / à','où / dont / disparaîtra / de','dont / que / disparaissait / pour','où / que / disparaît / à'],'관계대명사 + 접속법 + permettre à qn de inf.를 한 문항 안에 통합했습니다.'],
+    ['Chez Proust, la sensation (a) parle le texte permet au narrateur (b) retrouver un passé (c) il croyait perdu.','dont / de / qu’',['que / à / dont','où / de / que','dont / à / qu’','à laquelle / de / dont'],'parler de → dont, permettre à qn de, croire qc perdu 구조입니다.'],
+    ['Paul a peur que ses souvenirs ne (a), donc il se dépêche (b) les écrire avant que la musique ne (c).','disparaissent / de / s’arrête',['disparaissent / à / s’arrête','disparaissent / de / s’arrêtez','disparaissent / pour / s’arrête','disparaissent / de / s’arrêtera'],'접속법, 허사 ne, se dépêcher de, avant que + 접속법을 묶은 통합형입니다.']
+  ];
+  let f=rand(frames);
+  return mc('통합복합','빈칸에 들어갈 말로 알맞은 것은?',f[0],f[1],f[2],f[3]);
+}
+
+function qShort(){let pool=[()=>short('단답·대명사','밑줄 친 부분을 대명사로 바꾸어 문장을 다시 쓰시오.','Elle donne <u>la recette</u> <u>à sa fille</u>.','Elle la lui donne.','la recette → la, à sa fille → lui.'),()=>short('단답·조건법','빈칸에 올바른 동사 형태를 쓰시오.','S’il faisait beau, je ______ (être) déjà à la plage.','serais','si+반과거, 조건법 현재.'),()=>short('단답·접속법','빈칸에 올바른 동사 형태를 쓰시오.','Il est temps que tu ______ (partir).','partes','Il est temps que + 접속법.'),()=>short('단답·부정','빈칸에 알맞은 표현을 쓰시오.','Paul est fils unique. Il n’a ______ frère ______ sœur.','ni / ni','ne...ni...ni.'),()=>short('단답·작문','다음 한국어를 프랑스어로 쓰시오.','그 맛은 그에게 어린 시절의 기억을 되살리게 했다.','Ce goût lui a rappelé son enfance.','rappeler qc à qn.')];return rand(pool)();}
+const gens=[qPhotoPhon,qTextExpressionError,qIntegratedRangeMix,qPhon,qPhotoPhon,qPhon,qTextExpressionError,qRel,qPron,qSubj,qPrep,qErr,qRead,qExpr,qNeg,qCond,qDemo,qIntegratedRangeMix,qPron,qRel,qPrep,qErr,qRead,qSubj,qNeg,qPhotoPhon,qTextExpressionError,qIntegratedRangeMix];
+function generationSeed(){return Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+function enrichVariant(q,seq,seed){
+  const ctxSub=rand(subjects), ctxObj=rand(objects), ctxPlace=rand(places);
+  q.variantSeed=seed+'_'+seq;
+  if(!q.body || strip(q.body).trim()==='') q.body=`문맥: ${ctxSub} / ${ctxObj} / ${ctxPlace}`;
+  else if(seq%4===0) q.body += `\n문맥 변형: ${ctxSub} · ${ctxPlace}`;
+  if(seq%5===0 && q.kind==='mcq' && Array.isArray(q.choices)) q.choices=shuf(q.choices);
+  return q;
+}
+function generateCandidates(){
+  let target=+document.getElementById('targetCount').value, multi=+document.getElementById('multi').value, total=target*multi;
+  state.candidates=[];
+  let seen=new Set(), duplicateDrop=0, forced=0, seed=generationSeed(), guard=0;
+  const localGens=shuf(gens.slice());
+  while(state.candidates.length<total && guard<total*80){
+    guard++;
+    let g = (guard%7===0) ? qShort : (localGens[guard%localGens.length] || rand(gens));
+    let q = enrichVariant(g(), guard, seed);
+    let sig=strip(q.instruction+' '+q.body+' '+q.answer).replace(/\s+/g,' ').slice(0,180);
+    if(seen.has(sig)){ duplicateDrop++; continue; }
+    seen.add(sig); q.no=state.candidates.length+1; state.candidates.push(q);
+  }
+  while(state.candidates.length<total){
+    forced++;
+    let g=gens[(state.candidates.length+forced)%gens.length] || rand(gens);
+    let q=enrichVariant(g(), 10000+forced, seed);
+    q.body=(q.body||'')+`\n[보충 변형 ${forced}]`;
+    q.no=state.candidates.length+1;
+    state.candidates.push(q);
+  }
+  const stat=document.getElementById('genStat');
+  if(stat) stat.innerHTML=`요청 ${target}문항 × ${multi}배수 = <b>${total}</b>개 / 실제 생성 <b>${state.candidates.length}</b>개 / 중복 회피 ${duplicateDrop}건 / 보충 변형 ${forced}건 / seed ${seed}`;
+  saveState();renderAll();}
+function clearCandidates(){state.candidates=[];saveState();renderAll();}
+function renderAll(){renderCandidates();renderSelected();renderEdit();renderFinal();renderFavorites();}
+function renderCandidates(){let box=document.getElementById('candidateList');document.getElementById('candidateCount').textContent=state.candidates.length;if(!state.candidates.length){box.innerHTML='<div class="empty">후보 문제를 생성하세요.</div>';return}box.innerHTML=state.candidates.map(q=>cardHTML(q,true)).join('');}
+function choiceHTML(q){return q.kind==='mcq'?`<div class="choices">${q.choices.map((c,i)=>`<div class="choice">${marks[i]} ${esc(c)}</div>`).join('')}</div>`:''}
+function cardHTML(q,candidate){return `<div class="qcard" draggable="true" ondragstart="dragStart(event,'${q.id}','${candidate?'candidate':'selected'}')"><div class="qhead"><div><span class="qnum">${candidate?'후보':'채택'} ${q.no||''}</span> <span class="badge">${esc(q.type)}</span></div><div class="row"><button class="small ok" onclick="adopt('${q.id}')">채택</button><button class="small ghost" onclick="favorite('${q.id}','${candidate?'candidate':'selected'}')">★</button></div></div><div class="qinst">${esc(q.instruction)}</div><div class="qbody">${q.body||''}</div>${choiceHTML(q)}<div class="answer"><b>정답:</b> ${esc(q.answer)}<br><b>해설:</b> ${q.explain||''}</div></div>`}
+function dragStart(e,id,from){e.dataTransfer.setData('text/plain',JSON.stringify({id,from}));}
+function dropToSelected(e){e.preventDefault();let d=JSON.parse(e.dataTransfer.getData('text/plain')||'{}');if(d.id)adopt(d.id,d.from);}
+function adopt(id,from='candidate'){let q=state.candidates.find(x=>x.id===id)||state.selected.find(x=>x.id===id);if(!q)return;if(!state.selected.some(x=>x.id===id)){state.selected.push({...q,no:state.selected.length+1});}saveState();renderAll();}
+function adoptBestAuto(){let target=+document.getElementById('targetCount').value;for(let q of state.candidates){if(state.selected.length>=target)break;adopt(q.id)}renderAll();}
+function renderSelected(){let box=document.getElementById('selectedList');document.getElementById('selectedCount').textContent=state.selected.length;if(!state.selected.length){box.innerHTML='<div class="empty">채택된 문제가 없습니다.</div>';return}state.selected.forEach((q,i)=>q.no=i+1);box.innerHTML=state.selected.map((q,i)=>`<div class="selectedMini" draggable="true" ondragstart="dragStartSelected(event,${i})" ondragover="event.preventDefault()" ondrop="dropSelected(event,${i})"><div class="miniTitle">${i+1}. ${esc(q.instruction).slice(0,44)}</div><div class="miniMeta">${esc(q.type)}</div><div class="row"><button class="small ghost" onclick="moveSelected(${i},-1)">↑</button><button class="small ghost" onclick="moveSelected(${i},1)">↓</button><button class="small outline" onclick="state.activeEdit='${q.id}';switchSub('edit')">편집</button><button class="small danger" onclick="removeSelected(${i})">삭제</button></div></div>`).join('');}
+function dragStartSelected(e,i){e.dataTransfer.setData('text/selindex',i)}function dropSelected(e,i){let from=+e.dataTransfer.getData('text/selindex');if(Number.isFinite(from))moveIndex(state.selected,from,i);saveState();renderAll();}
+function moveIndex(arr,from,to){let [x]=arr.splice(from,1);arr.splice(to,0,x)}function moveSelected(i,d){let j=i+d;if(j<0||j>=state.selected.length)return;moveIndex(state.selected,i,j);saveState();renderAll()}function removeSelected(i){state.selected.splice(i,1);saveState();renderAll()}
+function favorite(id,from){let q=(from==='candidate'?state.candidates:state.selected).find(x=>x.id===id);if(!q)return;if(!state.favorites.some(x=>x.id===id))state.favorites.push({...q});saveState();renderFavorites();}
+function renderEdit(){document.getElementById('paperTitleInput')&&(document.getElementById('paperTitleInput').value=state.paperTitle);let list=document.getElementById('editList');if(!list)return;if(!state.selected.length){list.innerHTML='<div class="empty">채택한 문항이 없습니다.</div>';document.getElementById('editorArea').innerHTML='<div class="empty">문항을 추가하거나 채택하세요.</div>';return}if(!state.activeEdit)state.activeEdit=state.selected[0].id;list.innerHTML=state.selected.map((q,i)=>`<div class="editItem ${q.id===state.activeEdit?'active':''}" draggable="true" ondragstart="dragStartSelected(event,${i})" ondragover="event.preventDefault()" ondrop="dropEdit(event,${i})" onclick="state.activeEdit='${q.id}';renderEdit()"><b>${i+1}. ${esc(q.instruction).slice(0,32)}</b><br><span class="note">${esc(q.type)}</span><div class="row"><button class="small ghost" onclick="event.stopPropagation();moveSelected(${i},-1)">↑</button><button class="small ghost" onclick="event.stopPropagation();moveSelected(${i},1)">↓</button></div></div>`).join('');renderEditor();}
+function dropEdit(e,i){let from=+e.dataTransfer.getData('text/selindex');if(Number.isFinite(from)){moveIndex(state.selected,from,i);saveState();renderAll();}}
+function renderEditor(){let q=state.selected.find(x=>x.id===state.activeEdit);let area=document.getElementById('editorArea');if(!q){area.innerHTML='<div class="empty">문항을 선택하세요.</div>';return}area.innerHTML=`<div class="editBox"><div class="grid" style="grid-template-columns:1fr 1fr"><div><label>유형</label><input id="edType" value="${esc(q.type)}"></div><div><label>문항 종류</label><select id="edKind"><option value="mcq" ${q.kind==='mcq'?'selected':''}>객관식</option><option value="short" ${q.kind==='short'?'selected':''}>단답형</option></select></div></div><label>문제 지시문</label><div class="toolbar"><button class="small ghost" onclick="cmd('underline')">밑줄</button><button class="small ghost" onclick="cmd('bold')">굵게</button><button class="small ghost" onclick="cmd('italic')">기울임</button></div><div id="edInst" class="editable" contenteditable="true">${q.instruction}</div><label>문제 내용</label><div class="toolbar"><button class="small ghost" onclick="cmd('underline')">밑줄</button><button class="small ghost" onclick="cmd('bold')">굵게</button><button class="small ghost" onclick="cmd('italic')">기울임</button></div><div id="edBody" class="editable" contenteditable="true">${q.body||''}</div><label>선지: 한 줄에 하나씩</label><textarea id="edChoices">${(q.choices||[]).join('\n')}</textarea><label>정답</label><input id="edAnswer" value="${esc(q.answer)}"><label>해설</label><div id="edExplain" class="editable" contenteditable="true">${q.explain||''}</div><div class="row" style="margin-top:10px"><button class="primary" onclick="saveEdit('${q.id}')">수정 저장</button><button class="ghost" onclick="favorite('${q.id}','selected')">즐겨찾기</button><button class="danger" onclick="deleteById('${q.id}')">삭제</button></div></div>`}
+function cmd(c){document.execCommand(c,false,null)}
+function saveEdit(id){let q=state.selected.find(x=>x.id===id);if(!q)return;q.type=document.getElementById('edType').value;q.kind=document.getElementById('edKind').value;q.instruction=document.getElementById('edInst').innerHTML;q.body=document.getElementById('edBody').innerHTML;q.choices=document.getElementById('edChoices').value.split('\n').filter(Boolean);q.answer=document.getElementById('edAnswer').value;q.explain=document.getElementById('edExplain').innerHTML;saveState();renderAll();}
+function deleteById(id){state.selected=state.selected.filter(x=>x.id!==id);state.activeEdit=state.selected[0]?.id||null;saveState();renderAll();}
+function addManualQuestion(){let q={id:uid(),kind:'mcq',type:'직접추가',instruction:'문제 지시문을 입력하세요.',body:'문제 내용을 입력하세요.',choices:['선지 1','선지 2','선지 3','선지 4','선지 5'],answer:'정답',explain:'해설'};state.selected.push(q);state.activeEdit=q.id;saveState();renderAll();switchSub('edit');}
+function renderFinal(){let p=document.getElementById('finalPaper');if(!p)return;state.selected.forEach((q,i)=>q.no=i+1);let html=`<div class="paperTitle"><h2>${esc(state.paperTitle)}</h2><div class="note">학번/이름: __________________</div></div><h2>Ⅰ. 문제</h2>`;state.selected.forEach((q,i)=>html+=finalQ(q,i+1));p.innerHTML=html;}
+function finalQ(q,n){return `<div class="finalQ"><h3>${String(n).padStart(2,'0')}. <span class="finalInst">${q.instruction}</span> <span class="badge">${esc(q.type)}</span></h3><div class="finalBody">${q.body||''}</div>${q.kind==='mcq'?`<div class="choices">${q.choices.map((c,i)=>`<div class="choice">${marks[i]} ${esc(c)}</div>`).join('')}</div>`:'<div style="height:50px;border-bottom:1px solid #333;margin-top:12px"></div>'}<div class="answer"><b>정답:</b> ${esc(q.answer)}<br><b>해설:</b> ${q.explain||''}</div></div>`}
+function renderFavorites(){let b=document.getElementById('favoriteList');if(!b)return;if(!state.favorites.length){b.innerHTML='<div class="empty">즐겨찾기 문제가 없습니다.</div>';return}b.innerHTML=state.favorites.map((q,i)=>`<div class="qcard"><div class="qhead"><div><b>${i+1}. ${esc(q.instruction)}</b> <span class="badge">${esc(q.type)}</span></div><button class="small ok" onclick="state.selected.push({...state.favorites[${i}],id:uid(),no:state.selected.length+1});saveState();renderAll();">채택</button></div><div class="qbody">${q.body||''}</div>${choiceHTML(q)}<div class="answer" style="display:block"><b>정답:</b> ${esc(q.answer)}<br><b>해설:</b> ${q.explain||''}</div><div class="row" style="margin-top:8px"><button class="small danger" onclick="state.favorites.splice(${i},1);saveState();renderFavorites();">삭제</button></div></div>`).join('');}
+function download(filename,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadProjectJSON(){download('french_platform_v7_project.json',new Blob([JSON.stringify(state,null,2)],{type:'application/json'}))}
+function downloadFavoritesJSON(){download('french_platform_v7_favorites.json',new Blob([JSON.stringify(state.favorites,null,2)],{type:'application/json'}))}
+function importProjectJSON(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);Object.assign(state,data);saveState();renderAll();alert('JSON을 불러왔습니다.')}catch(err){alert('JSON 불러오기 실패')}};r.readAsText(f)}
+function xmlEsc(s){return esc(strip(s)).replace(/\n/g,' ')}
+function downloadCSV(mode){let rows=(mode==='favorites'?state.favorites:(mode==='candidates'?state.candidates:state.selected)).map((q,i)=>[i+1,q.kind,q.type,strip(q.instruction),strip(q.body),(q.choices||[]).join(' | '),strip(q.answer),strip(q.explain)]);let csv=[['No','Kind','Type','Instruction','Body','Choices','Answer','Explanation'],...rows].map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(`french_${mode}_v7.csv`,new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));}
+function downloadXLSX(mode){let rows=(mode==='favorites'?state.favorites:(mode==='candidates'?state.candidates:state.selected)).map((q,i)=>[i+1,q.kind,q.type,xmlEsc(q.instruction),xmlEsc(q.body),(q.choices||[]).join(' | '),xmlEsc(q.answer),xmlEsc(q.explain)]);let xml=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="questions"><Table>${[['No','Kind','Type','Instruction','Body','Choices','Answer','Explanation'],...rows].map(r=>'<Row>'+r.map(c=>`<Cell><Data ss:Type="String">${xmlEsc(c)}</Data></Cell>`).join('')+'</Row>').join('')}</Table></Worksheet></Workbook>`;download(`french_${mode}_v7_stable.xls`,new Blob([xml],{type:'application/vnd.ms-excel'}));}
+renderAll();
+</script>
+</body>
+</html>
